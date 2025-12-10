@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">КомиксХаб</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="where.html">Где нас найти?</a></li>
+                        <li class="nav-auth" style="display: none;">
+                            <a href="login.html" class="btn-login">Вход</a>
+                            <a href="register.html" class="btn-register">Регистрация</a>
+                        </li>
+                        <li>
+                            <a href="cart.html" class="cart-link">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                        <li class="user-menu" style="display: none;">
+                            <span class="username"></span>
+                            <a href="orders.html">Мои заказы</a>
+                            <button class="btn-logout">Выйти</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1>Ваша корзина</h1>
+            
+            <div id="cart-empty" class="cart-empty">
+                <p>Ваша корзина пуста</p>
+                <a href="catalog.html" class="btn-primary">Перейти в каталог</a>
+            </div>
+            
+            <div id="cart-content" class="cart-content" style="display: none;">
+                <div class="cart-items" id="cart-items">
+                    <!-- Товары в корзине -->
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Итого</h3>
+                        <div class="summary-row">
+                            <span>Товары:</span>
+                            <span id="subtotal">0 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span>Бесплатно</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>К оплате:</span>
+                            <span id="total">0 ₽</span>
+                        </div>
+                        <button id="checkout-btn" class="btn-primary btn-checkout">Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="checkout-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Подтверждение заказа</h2>
+            <form id="checkout-form">
+                <p>Для подтверждения заказа введите ваш пароль:</p>
+                <div class="form-group">
+                    <label for="checkout-password">Пароль:</label>
+                    <input type="password" id="checkout-password" required>
+                    <div class="error-message" id="password-checkout-error"></div>
+                </div>
+                <button type="submit" class="btn-primary">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

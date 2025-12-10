@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заказы - КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">КомиксХаб</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="where.html">Где нас найти?</a></li>
+                        <li class="nav-auth" style="display: none;">
+                            <a href="login.html" class="btn-login">Вход</a>
+                            <a href="register.html" class="btn-register">Регистрация</a>
+                        </li>
+                        <li>
+                            <a href="cart.html" class="cart-link">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                        <li class="user-menu" style="display: none;">
+                            <span class="username"></span>
+                            <a href="orders.html">Мои заказы</a>
+                            <button class="btn-logout">Выйти</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1>Мои заказы</h1>
+            
+            <div id="orders-empty" class="orders-empty">
+                <p>У вас пока нет заказов</p>
+                <a href="catalog.html" class="btn-primary">Перейти в каталог</a>
+            </div>
+            
+            <div id="orders-content" class="orders-content" style="display: none;">
+                <div class="orders-list" id="orders-list">
+                    <!-- Заказы пользователя -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">КомиксХаб</span>
+                </a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="where.html">Где нас найти?</a></li>
+                        <li class="nav-auth" style="display: none;">
+                            <a href="login.html" class="btn-login">Вход</a>
+                            <a href="register.html" class="btn-register">Регистрация</a>
+                        </li>
+                        <li>
+                            <a href="cart.html" class="cart-link">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                        <li class="user-menu" style="display: none;">
+                            <span class="username"></span>
+                            <a href="orders.html">Мои заказы</a>
+                            <button class="btn-logout">Выйти</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div id="product-not-found" class="product-not-found" style="display: none;">
+                <h1>Товар не найден</h1>
+                <a href="catalog.html" class="btn-primary">Вернуться в каталог</a>
+            </div>
+            
+            <div id="product-content" class="product-content">
+                <div class="product-gallery">
+                    <img id="product-image" src="" alt="" class="product-main-image">
+                </div>
+                
+                <div class="product-info">
+                    <h1 id="product-title"></h1>
+                    <div class="product-price" id="product-price"></div>
+                    <div class="product-stock" id="product-stock"></div>
+                    
+                    <div class="product-details">
+                        <h3>Характеристики</h3>
+                        <table>
+                            <tr>
+                                <td>Издатель:</td>
+                                <td id="product-publisher"></td>
+                            </tr>
+                            <tr>
+                                <td>Год выпуска:</td>
+                                <td id="product-year"></td>
+                            </tr>
+                            <tr>
+                                <td>Язык:</td>
+                                <td id="product-language"></td>
+                            </tr>
+                            <tr>
+                                <td>Категория:</td>
+                                <td id="product-category"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button id="add-to-cart-btn" class="btn-primary btn-add-to-cart">
+                            Добавить в корзину
+                        </button>
+                        <a href="catalog.html" class="btn-secondary">Назад в каталог</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

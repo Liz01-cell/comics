@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Та же шапка, что и в index.html -->
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1>Каталог комиксов</h1>
+            
+            <!-- Фильтры и сортировка -->
+            <div class="catalog-controls">
+                <div class="filter-categories">
+                    <button class="filter-btn active" data-category="all">Все</button>
+                    <button class="filter-btn" data-category="Marvel">Marvel</button>
+                    <button class="filter-btn" data-category="DC">DC</button>
+                    <button class="filter-btn" data-category="Other">Other</button>
+                </div>
+                
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="newest">Сначала новые</option>
+                        <option value="year">По году выпуска</option>
+                        <option value="name">По названию</option>
+                        <option value="price">По цене</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Сетка товаров -->
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Товары загружаются через JS -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

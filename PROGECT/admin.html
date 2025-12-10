@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <!-- Сайдбар -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>КомиксХаб</h2>
+                <p>Админ-панель</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active">Дашборд</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#orders">Заказы</a></li>
+                    <li><a href="index.html">На сайт</a></li>
+                    <li><button id="logout-admin">Выйти</button></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Основной контент -->
+        <main class="admin-main">
+            <!-- Дашборд -->
+            <section id="dashboard" class="admin-section">
+                <h1>Дашборд</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Всего товаров</h3>
+                        <p id="total-products">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Всего заказов</h3>
+                        <p id="total-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Новые заказы</h3>
+                        <p id="new-orders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Доход</h3>
+                        <p id="total-income">0 ₽</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Управление товарами -->
+            <section id="products" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h1>Управление товарами</h1>
+                    <button id="add-product-btn" class="btn-primary">Добавить товар</button>
+                </div>
+                
+                <div class="products-grid" id="admin-products-grid">
+                    <!-- Список товаров -->
+                </div>
+            </section>
+            
+            <!-- Управление категориями -->
+            <section id="categories" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h1>Управление категориями</h1>
+                    <button id="add-category-btn" class="btn-primary">Добавить категорию</button>
+                </div>
+                
+                <div class="categories-list" id="categories-list">
+                    <!-- Список категорий -->
+                </div>
+            </section>
+            
+            <!-- Управление заказами -->
+            <section id="orders" class="admin-section" style="display: none;">
+                <h1>Управление заказами</h1>
+                
+                <div class="filters">
+                    <select id="order-filter">
+                        <option value="all">Все заказы</option>
+                        <option value="Новый">Новые</option>
+                        <option value="Подтвержден">Подтвержденные</option>
+                        <option value="Отменен">Отмененные</option>
+                    </select>
+                </div>
+                
+                <div class="orders-list-admin" id="admin-orders-list">
+                    <!-- Список заказов -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Модальное окно товара -->
+    <div id="product-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title">Добавить товар</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-title">Название *</label>
+                        <input type="text" id="product-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Цена *</label>
+                        <input type="number" id="product-price" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-category">Категория *</label>
+                        <select id="product-category" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Количество *</label>
+                        <input type="number" id="product-stock" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-publisher">Издатель</label>
+                        <input type="text" id="product-publisher">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-year">Год выпуска</label>
+                        <input type="number" id="product-year" min="1900" max="2024">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-language">Язык</label>
+                    <input type="text" id="product-language">
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-image">URL изображения</label>
+                    <input type="text" id="product-image">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                    <button type="button" class="btn-secondary close-modal">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Модальное окно категории -->
+    <div id="category-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Добавить категорию</h2>
+            <form id="category-form">
+                <div class="form-group">
+                    <label for="category-name">Название категории *</label>
+                    <input type="text" id="category-name" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Добавить</button>
+                    <button type="button" class="btn-secondary close-modal">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Модальное окно заказа -->
+    <div id="order-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Детали заказа</h2>
+            <div id="order-details">
+                <!-- Детали заказа -->
+            </div>
+            <div class="order-actions" id="order-actions">
+                <!-- Кнопки управления заказом -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

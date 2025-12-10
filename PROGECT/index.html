@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КомиксХаб - Магазин комиксов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.png" alt="КомиксХаб" class="logo-img">
+                    <span class="logo-text">КомиксХаб</span>
+                </a>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="where.html">Где нас найти?</a></li>
+                        <li class="nav-auth">
+                            <a href="login.html" class="btn-login">Вход</a>
+                            <a href="register.html" class="btn-register">Регистрация</a>
+                        </li>
+                        <li>
+                            <a href="cart.html" class="cart-link">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                        <li class="user-menu" style="display: none;">
+                            <span class="username"></span>
+                            <a href="orders.html">Мои заказы</a>
+                            <button class="btn-logout">Выйти</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main">
+        <div class="container">
+            <section class="about">
+                <h1>О нас</h1>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Добро пожаловать в КомиксХаб!</h2>
+                        <p class="motto">Наш девиз: "Каждая история заслуживает своего читателя!"</p>
+                        <p>Мы - молодой и энергичный магазин комиксов, который предлагает лучшие коллекции от ведущих издательств. От классических супергеройских саг до независимых графических романов.</p>
+                    </div>
+                    <div class="about-logo">
+                        <img src="images/logo.png" alt="Логотип КомиксХаб">
+                    </div>
+                </div>
+            </section>
+
+            <section class="novelties">
+                <h2>Новинки компании</h2>
+                <div class="novelties-grid" id="novelties-grid">
+                    <!-- Новинки загружаются через JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>КомиксХаб</h3>
+                    <p>Магазин комиксов №1</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Email: info@comicshub.ru</p>
+                    <p>Телефон: +7 (999) 123-45-67</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <a href="catalog.html">Каталог</a>
+                    <a href="where.html">Контакты</a>
+                </div>
+            </div>
+            <p class="copyright">© 2024 КомиксХаб. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
